@@ -1,0 +1,12 @@
+{
+  "name": "agritech-project",
+  "version": "1.0.0",
+  "scripts": {
+    "server": "node api/index.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

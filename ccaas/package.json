@@ -1,0 +1,17 @@
+{
+  "name": "agritech-ccaas",
+  "version": "1.0.0",
+  "description": "Agritech Smart Contract for CCAAS",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "fabric-chaincode-node start"
+  },
+  "dependencies": {
+    "fabric-contract-api": "^2.4.2",
+    "fabric-shim": "^2.4.2"
+  },
+  "devDependencies": {
+    "typescript": "^4.9.5"
+  }
+}

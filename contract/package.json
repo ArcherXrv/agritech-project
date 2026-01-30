@@ -1,0 +1,17 @@
+{
+  "name": "agritech-contract",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "fabric-chaincode-node server --chaincode-id $CHAINCODE_ID --address $CHAINCODE_SERVER_ADDRESS"
+  },
+  "dependencies": {
+    "fabric-contract-api": "^2.4.2",
+    "fabric-shim": "^2.4.2",
+    "pg": "^8.17.2"
+  },
+  "devDependencies": {
+    "typescript": "^4.9.0"
+  }
+}

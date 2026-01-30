@@ -1,0 +1,44 @@
+version: '3.8'
+
+networks:
+  fabric_test:
+    external: true
+
+services:
+  agritech-db:
+    image: postgres:15
+    container_name: agritech-db
+    environment:
+      - POSTGRES_USER=archer
+      - POSTGRES_PASSWORD=password123
+      - POSTGRES_DB=agritech_db
+    networks:
+      - fabric_test
+
+  agritech-contract:
+    build: ./contract
+    container_name: agritech-ccas
+    environment:
+      - CORE_CHAINCODE_ID=agritech_1.0:cdffd645b291d9f93f9dbbc799db5b347e2c71ef2a7b286013c69359e15ebe7c
+      - CORE_CHAINCODE_ADDRESS=0.0.0.0:9999
+    networks:
+      fabric_test:
+        aliases:
+          - peer0org1_agritech_ccaas
+          - peer0org2_agritech_ccaas
+
+  agritech-api:
+    build: ./api
+    container_name: agritech-api
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=agritech-db
+      - DB_USER=archer
+      - DB_PASSWORD=password123
+      - DB_NAME=agritech_db
+    depends_on:
+      - agritech-db
+      - agritech-contract
+    networks:
+      - fabric_test
